@@ -1,19 +1,97 @@
+// Explain why settings are set this way in a comment above each setting.
 {
-    "editor.minimap.enabled": false,
+	// === QOL ===
+	// prevent accidental closing
+	"window.confirmBeforeClose": "keyboardOnly",
+	// consistent file opening behavior with mouse and keyboard
+	"workbench.editor.enablePreview": false,
+	// prevent explorer from jumping around
+	"explorer.autoReveal": false,
+	// move current line to top/center/bottom of editor window (need extension: center-editor-window)
+	"center-editor-window.threeStateToggle": true,
+	// === Terminal ===
+	// consistent cursor blinking in editor and terminal
+	"terminal.integrated.cursorBlinking": true,
+	// we don't need suggestions in the terminal when we already have zsh-autocompletion
+	"terminal.integrated.suggest.enabled": false,
+	// open iTerm instead of default terminal
+	"terminal.external.osxExec": "iTerm.app",
+	// use tmux as default terminal profile to keep the session alive when closing VSCode
+	"terminal.integrated.defaultProfile.osx": "tmux",
+	"terminal.integrated.profiles.osx": {
+	"tmux": {
+	"path": "zsh",
+	"args": [
+	"-l",
+	"-c",
+	"ROOT=$(git rev-parse --show-toplevel 2>/dev/null || pwd); PROJECT=$(basename \"$ROOT\"); tmux attach -t \"$PROJECT\" || tmux new -s \"$PROJECT\" -c \"$ROOT\""
+	]
+	}
+	},
+	// terminal for automated tasks in plain zsh (instead of tmux to avoid with argument parsing problems)
+	"terminal.integrated.automationProfile.osx": {
+	"path": "zsh",
+	"args": ["-l"]
+	},
+	
+	// === Clean UI ===
+	// better than new default dark theme
+	"workbench.colorTheme": "Dark+",
+	// better than default icons (need extension: material-icon-theme)
+	"workbench.iconTheme": "material-icon-theme",
+	// command center is the clickable command palette at top menu bar
+	"window.commandCenter": false,
+	// disable minimap to reduce distraction
+	"editor.minimap.enabled": false,
+	// highlight only in the current editor, so we can focus
+	"editor.occurrencesHighlight": "off",
+	"editor.renderLineHighlightOnlyWhenFocus": true,
+	// better visualization of nested folder structures
+	"workbench.tree.indent": 14,
+	"workbench.tree.renderIndentGuides": "always",
+	// highlight current line
+	"workbench.colorCustomizations": {
+	"editor.lineHighlightBackground": "#332f38ff",
+	},
+	// disable annoying recommendations
+	"extensions.ignoreRecommendations": true,
+	// we use side terminal instead of secondary side bar
+	"workbench.secondarySideBar.defaultVisibility": "hidden",
+	
+	
+	// === Python ===
+	"python.locator": "js",
+	"jupyter.notebookFileRoot": "${workspaceFolder}",
+	"jupyter.interactiveWindow.textEditor.executeSelection": true,
+	"interactiveWindow.executeWithShiftEnter": true,
+	
+	
+	// === Git (incl. extensions) ===
+	// prevent opening in panel below
+	"gitlens.graph.layout": "editor",
+	// prevent displaying author and date inside the editor
+	"gitlens.codeLens.enabled": false,
+	// scroll to the current branch in the graph
+	"git-graph.repository.onLoad.scrollToHead": true,
+	// show actual change date
+	"git-graph.date.type": "Commit Date",
+	
+	// === Language formatters ===
+	"[dockercompose]": {
+	"editor.defaultFormatter": "redhat.vscode-yaml"
+	},
+	"[github-actions-workflow]": {
+	"editor.defaultFormatter": "redhat.vscode-yaml"
+	},
+	"[markdown]": {
+	"editor.defaultFormatter": "yzhang.markdown-all-in-one"
+	},
+	
+	
+	// "github.copilot.enable": {
+	// "*": true,
+	// "plaintext": false,
+	// "scminput": false
+	// },
 
-		"window.confirmBeforeClose": "keyboardOnly",
-
-    "workbench.editor.enablePreview": false,
-    "workbench.iconTheme": "material-icon-theme",
-    "workbench.tree.indent": 18,
-    "workbench.tree.renderIndentGuides": "always",
-    "workbench.list.smoothScrolling": true,
-    "workbench.colorCustomizations": {
-        "editor.lineHighlightBackground": "#5c59596c"
-    },
-    
-    "explorer.autoReveal": false,
-
-    "extensions.ignoreRecommendations": true
 }
-

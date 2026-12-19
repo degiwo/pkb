@@ -3,6 +3,13 @@
 ## How to work
 - Follow the existing conventions of the project (structure, naming, style,
   libraries). Look at similar code before adding new code.
+- Keep changes minimal and focused on the task: prefer the simplest solution
+  that works, no unrequested refactoring, abstractions or extra features.
+  Mention other improvements instead of making them.
+  Why: small diffs are easier to review and less likely to break things.
+- Add or update tests for new behavior and bug fixes where the project has
+  tests.
+  Why: passing old tests says little about new code.
 - Before reporting a task as done, run the project's formatter, linters and
   tests if they exist, and report the result. If something could not be
   verified, say so.

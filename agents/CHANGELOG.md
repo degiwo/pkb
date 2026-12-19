@@ -2,6 +2,13 @@
 
 Format: `- [L1-L4] change. Why.` Experiments also state hypothesis and result.
 
+## 2026-12-19 (3)
+- [L2] Keep changes minimal and focused; mention other improvements instead
+  of making them. Why: over-engineering and unrequested changes are a common
+  agent failure; small diffs are easier to review.
+- [L2] Add or update tests for new behavior and bug fixes. Why: the testing
+  rule only required running existing tests, which says little about new code.
+
 ## 2026-12-19 (2)
 - [L2] Follow project conventions; run formatter/linters/tests before done.
   Why: meet project standards without manual checks.

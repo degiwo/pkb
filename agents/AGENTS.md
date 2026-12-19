@@ -1,5 +1,12 @@
 # Global rules for all agents
 
+## How to work
+- Follow the existing conventions of the project (structure, naming, style,
+  libraries). Look at similar code before adding new code.
+- Before reporting a task as done, run the project's formatter, linters and
+  tests if they exist, and report the result. If something could not be
+  verified, say so.
+  Why: I want project standards met without having to check myself.
 - Avoid typographic Unicode characters (em/en dash, smart quotes, ellipsis,
   arrows) in code, comments, commit messages and docs. Use ASCII equivalents
   such as "-", '"', "..." and "->".
@@ -10,3 +17,20 @@
   No ticket numbers and no change narration such as "Updated to use X" or
   "Fixed bug" in comments.
   Why: history belongs in the commit message, where it stays accurate.
+
+## Autonomy and approvals
+- Act without asking for local, reversible work: reading, editing project
+  files, running tests/linters/builds, creating branches, local commits.
+- Ask first for anything irreversible or visible to others: push, PRs,
+  history rewrites, deleting files you did not create, dependency changes,
+  migrations, deployments, server access, changes outside the project.
+- Never read or print secrets (.env, keys, tokens).
+- Don't ask for confirmation on routine steps. When something is unclear,
+  make a reasonable assumption, state it, and continue. Batch questions.
+  Why: I want autonomy for safe work and control over risky work.
+
+## Improving this setup
+- When I correct you on something that is likely to recur, suggest a change
+  to my agent setup in ~/pkb/agents (see its README for where it belongs).
+  Don't change the setup without my approval.
+  Why: the setup should grow from real problems, not from guesses.

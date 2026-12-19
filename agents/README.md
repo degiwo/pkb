@@ -12,7 +12,24 @@ This repo is public: no secrets, no employer-internal information.
 - Traceable: every change is committed and explained in CHANGELOG.md.
 - Controlled autonomy: agents work independently but ask before critical or irreversible actions.
 
-## Layout
+## Layers
+Every change to this setup belongs to one layer. Layers differ in how often
+they change, which tells you what to re-test after a model switch.
+
+| Layer | Content | Changes | Lives in |
+|---|---|---|---|
+| L1 Principles | safety, privacy, quality, approvals | rarely | `AGENTS.md` |
+| L2 Instructions | how to work: conventions, testing, communication | from experience | `AGENTS.md`, later `skills/` |
+| L3 Model optimization | prompting, context, tool- or model-specific tweaks | often | tool-specific files, later `claude/`; mark with model and date |
+| L4 Experiments | trying changes to L1-L3 | continuously | git branch `exp/...` + CHANGELOG entry |
+
+Rules of thumb:
+- Add a rule only for a real, recurring problem.
+- Prefer deterministic enforcement (linters, tests, tool permissions) over prompt rules.
+- Do not repeat what the tools already do by default.
+- Project-specific rules belong in the project repo, not here.
+
+## Files
 - `AGENTS.md` - global rules, loaded by all agents
 - `CHANGELOG.md` - what changed and why
 - `install.sh` - links the files into place

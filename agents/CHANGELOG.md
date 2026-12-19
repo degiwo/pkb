@@ -2,6 +2,15 @@
 
 Format: `- [L1-L4] change. Why.` Experiments also state hypothesis and result.
 
+## 2026-12-19 (4)
+- [L2] Add OBSERVATIONS.md; agents record recurring corrections there
+  instead of only suggesting changes in the session; monthly review in
+  README. Why: suggestions not approved right away were lost, and
+  "recurring" was not measurable.
+- Agents may also commit OBSERVATIONS.md locally, like any other local
+  commit. Why: push is the gate to the public repo, so no exception to the
+  commit rule is needed.
+
 ## 2026-12-19 (3)
 - [L2] Keep changes minimal and focused; mention other improvements instead
   of making them. Why: over-engineering and unrequested changes are a common

@@ -31,6 +31,7 @@ Rules of thumb:
 
 ## Files
 - `AGENTS.md` - global rules, loaded by all agents
+- `OBSERVATIONS.md` - recurring problems, evidence for future rules
 - `CHANGELOG.md` - what changed and why
 - `install.sh` - links the files into place
 
@@ -47,6 +48,13 @@ Creates symlinks (existing files are backed up with a timestamp suffix):
 - Copilot CLI: start `copilot` and ask it to quote its custom instructions.
 
 ## Review
+Monthly, go through `OBSERVATIONS.md`:
+- Seen several times: turn into a rule (or better, a deterministic check)
+  and log it in CHANGELOG.md.
+- One-off or no longer relevant: remove it.
+- Before pushing, check that new entries and commit messages are generic
+  (public repo): `git log -p origin/main..`
+
 After switching to a new model, and otherwise every few months:
 - For each rule: is the reason still valid? Does the model still need it?
 - Remove what is no longer needed and log the change in CHANGELOG.md.

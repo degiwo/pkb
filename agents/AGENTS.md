@@ -37,7 +37,9 @@
   Why: I want autonomy for safe work and control over risky work.
 
 ## Improving this setup
-- When I correct you on something that is likely to recur, suggest a change
-  to my agent setup in ~/pkb/agents (see its README for where it belongs).
-  Don't change the setup without my approval.
-  Why: the setup should grow from real problems, not from guesses.
+- When I correct you on something that is likely to recur, record it in
+  ~/pkb/agents/OBSERVATIONS.md (format in its header) and tell me in one
+  line. You may edit and commit that file without asking; keep entries and
+  commit messages generic. Don't change any other file of the setup without
+  my approval.
+  Why: the setup should grow from real, recurring problems, not from guesses.

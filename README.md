@@ -1,5 +1,7 @@
 # Personal Knowledge Base
 
+Agent setup (Claude Code, Copilot CLI): see [agents/](agents/README.md).
+
 ## Setup
 1. Git Config, see https://git-scm.com/book/ms/v2/Getting-Started-First-Time-Git-Setup
 ```bash

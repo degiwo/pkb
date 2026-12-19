@@ -22,3 +22,8 @@ link() {
 
 link "$HOME/.claude/CLAUDE.md"
 link "$HOME/.copilot/copilot-instructions.md"
+
+# settings.json is also written by Claude Code and other tools, so it is
+# merged instead of linked.
+repo="$(dirname "$src")"
+python3 -I "$repo/claude/merge_settings.py" "$repo/claude/settings.json" "$HOME/.claude/settings.json"

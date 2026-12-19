@@ -33,7 +33,9 @@ Rules of thumb:
 - `AGENTS.md` - global rules, loaded by all agents
 - `OBSERVATIONS.md` - recurring problems, evidence for future rules
 - `CHANGELOG.md` - what changed and why
-- `install.sh` - links the files into place
+- `claude/settings.json` - Claude Code permissions (deny secrets, ask before push/PR)
+- `claude/merge_settings.py` - merges `claude/settings.json` into `~/.claude/settings.json`
+- `install.sh` - links and merges the files into place
 
 ## Install
 
@@ -42,6 +44,10 @@ Rules of thumb:
 Creates symlinks (existing files are backed up with a timestamp suffix):
 - `~/.claude/CLAUDE.md` -> `AGENTS.md`
 - `~/.copilot/copilot-instructions.md` -> `AGENTS.md`
+
+Merges `claude/settings.json` into `~/.claude/settings.json` (backup first).
+That file is not linked because Claude Code and other tools write to it.
+Lists are only extended: to remove a rule, delete it in both places.
 
 ## Verify
 - Claude Code: run `/memory` and check that `~/.claude/CLAUDE.md` is listed.

@@ -2,6 +2,12 @@
 
 Format: `- [L1-L4] change. Why.` Experiments also state hypothesis and result.
 
+## 2026-12-19 (5)
+- [L3] Claude Code permissions in claude/settings.json, merged by
+  install.sh: deny reading .env, keys and ~/.ssh; ask before git push and
+  gh pr create/merge. Why: enforced by the tool, also in bypass mode,
+  instead of relying on the prompt. Prompt rules stay for other agents.
+
 ## 2026-12-19 (4)
 - [L2] Add OBSERVATIONS.md; agents record recurring corrections there
   instead of only suggesting changes in the session; monthly review in
